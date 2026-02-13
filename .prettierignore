@@ -1,0 +1,8 @@
+# Ignore artifacts:
+dist
+dist-ssr
+coverage
+node_modules
+
+# Ignore all HTML files:
+*.html

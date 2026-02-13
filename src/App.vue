@@ -1,11 +1,9 @@
 <script setup>
-
+import HomeView from './views/HomeView.vue'
 </script>
 
 <template>
-  <div id="app">
-    Hello World!
-  </div>
+  <HomeView />
 </template>
 
 <style lang="scss" scoped>
