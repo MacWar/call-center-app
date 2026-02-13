@@ -12,7 +12,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use 'sass:color'; @import "@/assets/styles/variables.scss";`
+        additionalData: `@use 'sass:color'; @use "@/assets/styles/variables.scss" as *;`
       }
     }
   }
