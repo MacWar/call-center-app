@@ -1,10 +1,13 @@
 <script setup>
+import { onMounted, ref } from 'vue'
 import PagerControls from '../components/PagerControls.vue'
 import SimpleTable from '../components/BaseTable.vue'
 import PageHeader from '../components/PageHeader.vue'
+import StatusFilter from '../components/StatusFilter.vue'
 import { useTicketsStore } from '../stores/tickets'
 
 const ticketsStore = useTicketsStore()
+const loading = ref(false)
 
 const columns = [
   { key: 'id', label: 'ID' },
@@ -13,15 +16,30 @@ const columns = [
   { key: 'status', label: 'Status' },
   { key: 'priority', label: 'Priority' }
 ]
+
+onMounted(async () => {
+  loading.value = true
+  await ticketsStore.getTicketsList()
+  loading.value = false
+})
 </script>
 
 <template>
   <div class="home">
     <PageHeader title="Call Center Dashboard" subtitle="Manage customer inquiries" />
-    <div class="table-wrap">
+    <StatusFilter
+      v-model="ticketsStore.statusFilter"
+      @update:modelValue="ticketsStore.setStatusFilter"
+    />
+
+    <div v-if="loading" class="loading">Loading tickets...</div>
+
+    <div v-else class="table-wrap">
       <SimpleTable :columns="columns" :rows="ticketsStore.pagedTickets" />
     </div>
+
     <PagerControls
+      v-if="!loading"
       :page="ticketsStore.page"
       :page-count="ticketsStore.pageCount"
       @prev="ticketsStore.prevPage"
@@ -47,6 +65,13 @@ const columns = [
   overflow-x: auto;
   border-radius: $radius-md;
   box-shadow: $shadow-sm;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-xl;
+  color: $text-secondary;
+  font-size: $font-size-lg;
 }
 
 @media (max-width: $breakpoint-md) {
