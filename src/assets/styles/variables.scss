@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // Color Palette - ColorHunt
 $color-dark-primary: #222831;
 $color-dark-secondary: #393e46;
@@ -21,6 +23,11 @@ $bg-primary: $color-dark-primary;
 $bg-secondary: $color-dark-secondary;
 $bg-light: $color-beige;
 $bg-accent: $color-khaki;
+
+// Gradient Colors
+$gradient-start: color.adjust($bg-primary, $lightness: -3%);
+$gradient-mid: $bg-secondary;
+$gradient-end: color.adjust($bg-primary, $lightness: -2%);
 
 // Border Colors
 $border-color: $color-dark-secondary;
