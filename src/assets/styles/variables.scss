@@ -63,3 +63,23 @@ $breakpoint-md: 768px;
 $breakpoint-lg: 992px;
 $breakpoint-xl: 1200px;
 $breakpoint-xxl: 1400px;
+
+// Status Colors
+$status-new: #d32f2f;
+$status-in-progress: #f57c00;
+$status-closed: #388e3c;
+
+// Priority Colors
+$priority-low: #1976d2;
+$priority-medium: #f57c00;
+$priority-high: #d32f2f;
+
+// For JS access
+:root {
+  --color-status-new: #{$status-new};
+  --color-status-in-progress: #{$status-in-progress};
+  --color-status-closed: #{$status-closed};
+  --color-priority-low: #{$priority-low};
+  --color-priority-medium: #{$priority-medium};
+  --color-priority-high: #{$priority-high};
+}

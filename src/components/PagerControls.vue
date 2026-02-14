@@ -1,4 +1,6 @@
 <script setup>
+import { mdiChevronLeft, mdiChevronRight } from '@mdi/js'
+
 const props = defineProps({
   page: {
     type: Number,
@@ -15,10 +17,21 @@ const emit = defineEmits(['prev', 'next'])
 
 <template>
   <div class="pager">
-    <button type="button" @click="emit('prev')" :disabled="props.page === 1">←</button>
+    <button type="button" @click="emit('prev')" :disabled="props.page === 1" title="Previous page">
+      <svg width="20" height="20" viewBox="0 0 24 24">
+        <path :d="mdiChevronLeft" fill="currentColor" />
+      </svg>
+    </button>
     <span>{{ props.page }} / {{ props.pageCount }}</span>
-    <button type="button" @click="emit('next')" :disabled="props.page === props.pageCount">
-      →
+    <button
+      type="button"
+      @click="emit('next')"
+      :disabled="props.page === props.pageCount"
+      title="Next page"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24">
+        <path :d="mdiChevronRight" fill="currentColor" />
+      </svg>
     </button>
   </div>
 </template>
@@ -35,10 +48,34 @@ const emit = defineEmits(['prev', 'next'])
   span {
     color: $text-secondary;
     font-size: $font-size-sm;
+    min-width: 80px;
+    text-align: center;
   }
 
   button {
-    padding: $spacing-sm $spacing-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: $bg-secondary;
+    border: 2px solid $border-light;
+    border-radius: $radius-sm;
+    color: $text-primary;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $color-khaki;
+      color: $color-khaki;
+      background-color: $bg-primary;
+    }
   }
 }
 
@@ -51,8 +88,8 @@ const emit = defineEmits(['prev', 'next'])
     }
 
     button {
-      padding: $spacing-xs $spacing-sm;
-      font-size: $font-size-sm;
+      width: 36px;
+      height: 36px;
     }
   }
 }

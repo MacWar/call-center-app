@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PagerControls from '../components/PagerControls.vue'
 import SimpleTable from '../components/BaseTable.vue'
 import PageHeader from '../components/PageHeader.vue'
@@ -7,6 +8,7 @@ import StatusFilter from '../components/StatusFilter.vue'
 import { useTicketsStore } from '../stores/tickets'
 
 const ticketsStore = useTicketsStore()
+const router = useRouter()
 const loading = ref(false)
 
 const columns = [
@@ -22,6 +24,10 @@ onMounted(async () => {
   await ticketsStore.getTicketsList()
   loading.value = false
 })
+
+const handleRowClick = row => {
+  router.push({ name: 'ticketDetail', params: { id: row.id } })
+}
 </script>
 
 <template>
@@ -35,7 +41,11 @@ onMounted(async () => {
     <div v-if="loading" class="loading">Loading tickets...</div>
 
     <div v-else class="table-wrap">
-      <SimpleTable :columns="columns" :rows="ticketsStore.pagedTickets" />
+      <SimpleTable
+        :columns="columns"
+        :rows="ticketsStore.pagedTickets"
+        @row-click="handleRowClick"
+      />
     </div>
 
     <PagerControls
