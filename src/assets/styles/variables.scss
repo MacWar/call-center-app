@@ -7,22 +7,16 @@ $color-khaki: #948979;
 $color-beige: #dfd0b8;
 
 // Theme Colors
-$primary-color: $color-dark-primary;
-$secondary-color: $color-dark-secondary;
 $accent-color: $color-khaki;
-$light-bg: $color-beige;
 
 // Text Colors
 $text-primary: $color-beige;
 $text-secondary: $color-khaki;
-$text-dark: $color-dark-primary;
 $text-muted: rgba($color-beige, 0.7);
 
 // Background Colors
 $bg-primary: $color-dark-primary;
 $bg-secondary: $color-dark-secondary;
-$bg-light: $color-beige;
-$bg-accent: $color-khaki;
 
 // Gradient Colors
 $gradient-start: color.adjust($bg-primary, $lightness: -3%);
@@ -32,7 +26,6 @@ $gradient-end: color.adjust($bg-primary, $lightness: -2%);
 // Border Colors
 $border-color: $color-dark-secondary;
 $border-light: rgba($color-beige, 0.2);
-$border-accent: $color-khaki;
 
 // Fonts
 $font-family: 'Segoe UI', roboto, oxygen, ubuntu,
