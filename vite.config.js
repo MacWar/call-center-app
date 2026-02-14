@@ -12,6 +12,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
+        api: 'modern-compiler',
         additionalData: `@use 'sass:color'; @use "@/assets/styles/variables.scss" as *;`
       }
     }
